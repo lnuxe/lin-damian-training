@@ -1,0 +1,77 @@
+{
+  "startDate": "2026-12-22",
+  "weeks": [
+    {"week":1,"phase":"适应期","focus":"建立动作质量、减少久坐压力、固定睡眠","rpe":"RPE 6","days":[
+      {"d":1,"type":"下肢+核心","items":["goblet-squat","rdl","split-squat","glute-bridge","dead-bug","side-plank"],"note":"每个动作先看视频，2 组找感觉；不痛为准"},
+      {"d":2,"type":"上肢拉+肩胛","items":["lat-pulldown","chest-supported-row","face-pull","ytwl","chin-tuck","band-external-rotation"],"note":"划船先收肩胛；颈部动作慢"},
+      {"d":3,"type":"活动度+有氧","items":["foam-roller-thoracic","wall-slide","hip-90-90","cat-cow","chin-tuck"],"note":"快走/坡度走/椭圆机 30 分钟"},
+      {"d":4,"type":"全身力量","items":["rdl","dumbbell-bench-press","one-arm-row","overhead-press","farmer-carry","plank"],"note":"过头推举有夹痛就跳过"},
+      {"d":5,"type":"上肢推拉+肩","items":["pushup","chest-supported-row","face-pull","lateral-raise","ytwl","serratus-wall-push","chin-tuck"],"note":"侧平举轻重量，不耸肩"},
+      {"d":6,"type":"主动恢复","items":[],"note":"步行 30–45 分钟 + 腹式呼吸 5 分钟"},
+      {"d":7,"type":"休息","items":[],"note":"保证睡眠；每 30–45 分钟起身"}
+    ]},
+    {"week":2,"phase":"适应期","focus":"保持动作质量，加入每日复位","rpe":"RPE 6","days":[
+      {"d":1,"type":"下肢+核心","items":["goblet-squat","rdl","split-squat","glute-bridge","dead-bug","side-plank"],"note":"比上周略稳即可"},
+      {"d":2,"type":"上肢拉+肩胛","items":["lat-pulldown","chest-supported-row","face-pull","ytwl","chin-tuck","band-external-rotation"],"note":"每组都保持沉肩"},
+      {"d":3,"type":"活动度+有氧","items":["foam-roller-thoracic","wall-slide","hip-90-90","cat-cow","chin-tuck"],"note":"有氧 35 分钟"},
+      {"d":4,"type":"全身力量","items":["rdl","dumbbell-bench-press","one-arm-row","overhead-press","farmer-carry","plank"],"note":"保持 RPE 6，不加重量"},
+      {"d":5,"type":"上肢推拉+肩","items":["pushup","chest-supported-row","face-pull","lateral-raise","ytwl","serratus-wall-push","chin-tuck"],"note":"拍照记录侧面"},
+      {"d":6,"type":"主动恢复","items":[],"note":"步行 40 分钟 + 腹式呼吸"},
+      {"d":7,"type":"休息","items":[],"note":"复盘疼痛和睡眠"}
+    ]},
+    {"week":3,"phase":"控制期","focus":"每个动作加 1 组，学习肩胛先动","rpe":"RPE 7","days":[
+      {"d":1,"type":"下肢+核心","items":["goblet-squat","rdl","split-squat","glute-bridge","dead-bug","side-plank"],"note":"主项加 1 组"},
+      {"d":2,"type":"上肢拉+肩胛","items":["lat-pulldown","chest-supported-row","face-pull","ytwl","chin-tuck","band-external-rotation"],"note":"每次拉前先沉肩"},
+      {"d":3,"type":"活动度+有氧","items":["foam-roller-thoracic","wall-slide","hip-90-90","cat-cow","chin-tuck"],"note":"有氧 35–40 分钟"},
+      {"d":4,"type":"全身力量","items":["rdl","dumbbell-bench-press","one-arm-row","overhead-press","farmer-carry","plank"],"note":"农夫行走加 5 秒"},
+      {"d":5,"type":"上肢推拉+肩","items":["pushup","chest-supported-row","face-pull","lateral-raise","ytwl","serratus-wall-push","chin-tuck"],"note":"侧平举不甩"},
+      {"d":6,"type":"主动恢复","items":[],"note":"步行 40 分钟"},
+      {"d":7,"type":"休息","items":[],"note":"检查久坐不适是否下降"}
+    ]},
+    {"week":4,"phase":"控制期","focus":"小幅加重量，准备复评","rpe":"RPE 7","days":[
+      {"d":1,"type":"下肢+核心","items":["goblet-squat","rdl","split-squat","glute-bridge","dead-bug","side-plank"],"note":"动作全程可控再加重"},
+      {"d":2,"type":"上肢拉+肩胛","items":["lat-pulldown","chest-supported-row","face-pull","ytwl","chin-tuck","band-external-rotation"],"note":"肩胛后缩更清晰"},
+      {"d":3,"type":"活动度+有氧","items":["foam-roller-thoracic","wall-slide","hip-90-90","cat-cow","chin-tuck"],"note":"有氧 40 分钟"},
+      {"d":4,"type":"全身力量","items":["rdl","dumbbell-bench-press","one-arm-row","overhead-press","farmer-carry","plank"],"note":"记录重量和次数"},
+      {"d":5,"type":"上肢推拉+肩","items":["pushup","chest-supported-row","face-pull","lateral-raise","ytwl","serratus-wall-push","chin-tuck"],"note":"复评照片"},
+      {"d":6,"type":"主动恢复","items":[],"note":"步行 40 分钟"},
+      {"d":7,"type":"休息","items":[],"note":"填写 4 周复评"}
+    ]},
+    {"week":5,"phase":"强化期","focus":"力量渐进，减少腰痛代偿","rpe":"RPE 7–8","days":[
+      {"d":1,"type":"下肢+核心","items":["goblet-squat","rdl","split-squat","glute-bridge","dead-bug","side-plank"],"note":"主项 4 组"},
+      {"d":2,"type":"上肢拉+肩胛","items":["lat-pulldown","chest-supported-row","face-pull","ytwl","chin-tuck","band-external-rotation"],"note":"划船重一点但姿势不变"},
+      {"d":3,"type":"活动度+有氧","items":["foam-roller-thoracic","wall-slide","hip-90-90","cat-cow","chin-tuck"],"note":"有氧 40–45 分钟"},
+      {"d":4,"type":"全身力量","items":["rdl","dumbbell-bench-press","one-arm-row","overhead-press","farmer-carry","plank"],"note":"记录 RPE"},
+      {"d":5,"type":"上肢推拉+肩","items":["pushup","chest-supported-row","face-pull","lateral-raise","ytwl","serratus-wall-push","chin-tuck"],"note":"肩部外观开始观察"},
+      {"d":6,"type":"主动恢复","items":[],"note":"步行 45 分钟"},
+      {"d":7,"type":"休息","items":[],"note":"睡眠优先"}
+    ]},
+    {"week":6,"phase":"强化期","focus":"增加训练密度，保持恢复","rpe":"RPE 7–8","days":[
+      {"d":1,"type":"下肢+核心","items":["goblet-squat","rdl","split-squat","glute-bridge","dead-bug","side-plank"],"note":"组间休息 90 秒"},
+      {"d":2,"type":"上肢拉+肩胛","items":["lat-pulldown","chest-supported-row","face-pull","ytwl","chin-tuck","band-external-rotation"],"note":"注意肩胛下沉"},
+      {"d":3,"type":"活动度+有氧","items":["foam-roller-thoracic","wall-slide","hip-90-90","cat-cow","chin-tuck"],"note":"有氧 45 分钟"},
+      {"d":4,"type":"全身力量","items":["rdl","dumbbell-bench-press","one-arm-row","overhead-press","farmer-carry","plank"],"note":"核心动作不塌腰"},
+      {"d":5,"type":"上肢推拉+肩","items":["pushup","chest-supported-row","face-pull","lateral-raise","ytwl","serratus-wall-push","chin-tuck"],"note":"俯卧撑可加上斜"},
+      {"d":6,"type":"主动恢复","items":[],"note":"步行或拉伸"},
+      {"d":7,"type":"休息","items":[],"note":"观察关节反应"}
+    ]},
+    {"week":7,"phase":"强化期","focus":"巩固动作，训练量微调","rpe":"RPE 7–8","days":[
+      {"d":1,"type":"下肢+核心","items":["goblet-squat","rdl","split-squat","glute-bridge","dead-bug","side-plank"],"note":"如果疲劳高，减一组"},
+      {"d":2,"type":"上肢拉+肩胛","items":["lat-pulldown","chest-supported-row","face-pull","ytwl","chin-tuck","band-external-rotation"],"note":"保持动作质量"},
+      {"d":3,"type":"活动度+有氧","items":["foam-roller-thoracic","wall-slide","hip-90-90","cat-cow","chin-tuck"],"note":"有氧 45 分钟"},
+      {"d":4,"type":"全身力量","items":["rdl","dumbbell-bench-press","one-arm-row","overhead-press","farmer-carry","plank"],"note":"记录最好成绩"},
+      {"d":5,"type":"上肢推拉+肩","items":["pushup","chest-supported-row","face-pull","lateral-raise","ytwl","serratus-wall-push","chin-tuck"],"note":"拍一次视频"},
+      {"d":6,"type":"主动恢复","items":[],"note":"轻松步行"},
+      {"d":7,"type":"休息","items":[],"note":"准备第 8 周复评"}
+    ]},
+    {"week":8,"phase":"复评期","focus":"完成 8 周复评，调整下一周期","rpe":"RPE 7","days":[
+      {"d":1,"type":"下肢+核心","items":["goblet-squat","rdl","split-squat","glute-bridge","dead-bug","side-plank"],"note":"保持，不冲重量"},
+      {"d":2,"type":"上肢拉+肩胛","items":["lat-pulldown","chest-supported-row","face-pull","ytwl","chin-tuck","band-external-rotation"],"note":"对比第 1 周视频"},
+      {"d":3,"type":"活动度+有氧","items":["foam-roller-thoracic","wall-slide","hip-90-90","cat-cow","chin-tuck"],"note":"有氧 40 分钟"},
+      {"d":4,"type":"全身力量","items":["rdl","dumbbell-bench-press","one-arm-row","overhead-press","farmer-carry","plank"],"note":"轻量，保留状态"},
+      {"d":5,"type":"上肢推拉+肩","items":["pushup","chest-supported-row","face-pull","lateral-raise","ytwl","serratus-wall-push","chin-tuck"],"note":"拍复评照片"},
+      {"d":6,"type":"主动恢复","items":[],"note":"步行 + 腹式呼吸"},
+      {"d":7,"type":"休息","items":[],"note":"填写复评表，调整下一周期"}
+    ]}
+  ]
+}

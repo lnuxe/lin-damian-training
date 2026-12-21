@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>体态训练台</title>
+<style>
+:root{--bg:#0f1311;--panel:#171d19;--panel2:#1e2621;--line:#2b352d;--text:#e9efe9;--muted:#9aa89d;--accent:#7ee0a3;--accent2:#f3c969;--danger:#ff8a80}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#203126 0,transparent 55%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.55}
+a{color:inherit}
+header{padding:28px 20px 18px;max-width:1180px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(24px,4vw,40px);margin:6px 0 4px;letter-spacing:-.02em}
+.sub{color:var(--muted);max-width:760px;margin:0}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+nav a{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px}
+nav a:hover{border-color:var(--accent)}
+main{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+section{margin-top:26px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+h2{font-size:20px;margin:0}
+.hint{color:var(--muted);font-size:13px}
+.grid{display:grid;gap:14px}
+.grid.stats{grid-template-columns:repeat(4,1fr)}
+.stat,.card{background:linear-gradient(180deg,var(--panel),#141a16);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat strong{display:block;font-size:24px;color:var(--accent)}
+.stat span{color:var(--muted);font-size:12px}
+.today{border-color:#3d5a48;background:linear-gradient(135deg,#1b2a21,#151b17)}
+.today .label{color:var(--accent2);font-size:12px;letter-spacing:.08em}
+.today h3{margin:6px 0 4px;font-size:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:6px 0;color:var(--muted);font-size:14px}
+ul.clean{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+ul.clean li{margin:4px 0}
+.calendar-wrap{display:grid;grid-template-columns:220px 1fr;gap:14px;align-items:start}
+.week-tabs{display:flex;flex-direction:column;gap:8px;position:sticky;top:14px}
+.week-tab{text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit}
+.week-tab:hover,.week-tab.active{border-color:var(--accent);background:#1b2a21}
+.week-tab small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.day-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:150px}
+.day .dow{font-size:11px;color:var(--muted)}
+.day h4{margin:4px 0 6px;font-size:14px}
+.day .note{color:var(--muted);font-size:12px}
+.day.pick{cursor:pointer;transition:border-color .15s,transform .15s}
+.day.pick:hover{border-color:var(--accent);transform:translateY(-1px)}
+.day.rest{opacity:.72}
+.phase{display:inline-block;background:#233528;color:var(--accent);border-radius:6px;padding:1px 6px;font-size:11px;margin-left:6px}
+.detail{margin-top:14px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.detail h3{margin:0 0 4px}
+.exercise-list{display:grid;gap:10px;margin-top:12px}
+.ex-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:#151b17}
+.ex-row h4{margin:0;font-size:15px}
+.ex-row .meta{color:var(--muted);font-size:12px;margin-top:2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-size:13px;background:#1d2820;color:var(--text);cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--accent);color:#0b1a10;border-color:transparent;font-weight:700}
+.btn:hover{border-color:var(--accent)}
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filter{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px}
+.filter.active{background:var(--accent);color:#0b1a10;border-color:transparent;font-weight:700}
+.lib-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lib-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.lib-card h4{margin:0;font-size:15px}
+.lib-card .cat{color:var(--accent2);font-size:11px}
+.lib-card .target{color:var(--muted);font-size:12px}
+.lib-card details{margin-top:2px}
+.lib-card summary{cursor:pointer;color:var(--accent);font-size:12px}
+.lib-card ul{padding-left:16px;color:var(--muted);font-size:12px;margin:6px 0}
+.lib-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.routine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.routine .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.routine .step strong{display:block;color:var(--accent);font-size:13px;margin-bottom:4px}
+.routine .step span{font-size:13px;color:var(--muted)}
+.alert{border-color:#5a3d3a;background:linear-gradient(135deg,#2a1b19,#181513)}
+.alert h3{color:var(--danger)}
+.checklist{display:grid;gap:8px;margin-top:10px}
+.check{display:flex;align-items:flex-start;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.check input{margin-top:3px;accent-color:var(--accent)}
+.check label{font-size:14px;cursor:pointer}
+.check small{display:block;color:var(--muted);font-size:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal.hidden{display:none}
+.modal-card{background:#161d18;border:1px solid var(--line);border-radius:18px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:18px}
+.modal-top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.modal-top h3{margin:0;font-size:20px}
+.modal-top .cat{color:var(--accent2);font-size:12px}
+.close{background:none;border:0;color:var(--muted);font-size:26px;cursor:pointer;line-height:1}
+.video-box{margin:14px 0;display:grid;grid-template-columns:1fr;gap:8px}
+.video-box a.video-link{display:block;border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;background:#101511}
+.video-box a.video-link:hover{border-color:var(--accent)}
+.video-box .vtitle{font-size:14px}
+.video-box .vmeta{font-size:12px;color:var(--muted);margin-top:3px}
+.modal h4{margin:16px 0 4px;font-size:14px;color:var(--accent)}
+.modal ul{padding-left:18px;margin:6px 0;color:var(--muted);font-size:14px}
+.warning-note{background:#2a1b19;border:1px solid #5a3d3a;border-radius:12px;padding:12px;color:#ffd1cc;font-size:13px;margin-top:14px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:var(--muted);font-size:12px}
+@media(max-width:900px){.grid.stats{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.calendar-wrap{grid-template-columns:1fr}.week-tabs{flex-direction:row;overflow:auto;position:static}.week-tab{min-width:120px}.day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lib-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.routine{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.lib-grid{grid-template-columns:1fr}.day-grid{grid-template-columns:1fr}.routine{grid-template-columns:1fr}.ex-row{grid-template-columns:1fr}.grid.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div>
+      <div class="eyebrow">PERSONAL HEALTH SYSTEM · 2026</div>
+      <h1>体态训练台</h1>
+      <p class="sub">把训练计划变成每天能执行的动作清单：先看 B 站视频，再按日历练，定期用体态照片和状态记录复评。</p>
+    </div>
+    <div class="chips">
+      <span class="chip">Private 仓库</span><span class="chip">8 周计划</span><span class="chip">26 个动作视频</span>
+    </div>
+  </div>
+  <nav>
+    <a href="#start">开始怎么做</a><a href="#today">今天练什么</a><a href="#calendar">8 周日历</a><a href="#library">动作视频库</a><a href="#routine">每日 8 分钟复位</a><a href="#safety">安全边界</a>
+  </nav>
+</header>
+<main>
+  <section id="start">
+    <div class="section-head">
+      <div><h2>接下来怎么做</h2><div class="hint">不用一次看完 26 个动作。按这个顺序开始，第一周只做三件事。</div></div>
+    </div>
+    <div class="routine">
+      <div class="step"><strong>1 · 先看 6 个入门视频</strong><span>收下巴、靠墙滑臂、门框拉伸、腹式呼吸、臀桥、死虫。每个看 1 分钟，知道动作长什么样。</span></div>
+      <div class="step"><strong>2 · 按第 1 周日历练</strong><span>周一至周五每天 45 分钟，周六散步，周日休息。前两周不追求重量，RPE 6。</span></div>
+      <div class="step"><strong>3 · 每 30–45 分钟复位</strong><span>收下巴 10 次 + 靠墙滑臂 8 次 + 门框拉伸 30 秒/侧 + 起身走 2 分钟。</span></div>
+      <div class="step"><strong>4 · 第 4 周和第 8 周复评</strong><span>同一机位拍照、记录颈肩状态、久坐情况、腰围、睡眠和训练重量。</span></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3>开始前先确认</h3>
+      <p>腰骶或尾骨区域久坐不适时：使用 U 型坐垫，暂停仰卧起坐、坐姿划船和长时间骑行；死虫和臀桥下可垫毛巾。颈部动作以不痛、不麻为准；过头推举有肩夹痛就跳过。</p>
+    </div>
+  </section>
+
+  <section id="today" class="today card">
+    <div class="label">TODAY · 今日执行</div>
+    <h3 id="today-title">加载中…</h3>
+    <p id="today-note"></p>
+    <div class="chips" id="today-chips"></div>
+    <div class="btns" style="margin-top:12px">
+      <button class="btn primary" id="today-open">打开今日训练</button>
+      <a class="btn" href="#calendar">查看完整日历</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="grid stats">
+      <div class="stat"><strong>8</strong><span>周训练周期</span></div>
+      <div class="stat"><strong>5</strong><span>每周训练日</span></div>
+      <div class="stat"><strong>26</strong><span>个动作视频对照</span></div>
+      <div class="stat"><strong>4</strong><span>周复评节点</span></div>
+    </div>
+  </section>
+
+  <section id="calendar">
+    <div class="section-head">
+      <div><h2>8 周日历</h2><div class="hint">点击周次切换；点击训练日查看动作并打开视频。第 1 周为适应期，不追求重量。</div></div>
+    </div>
+    <div class="calendar-wrap">
+      <div class="week-tabs" id="week-tabs"></div>
+      <div>
+        <div class="detail" id="week-detail"></div>
+        <div class="day-grid" id="day-grid" style="margin-top:12px"></div>
+        <div class="detail" id="day-detail"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="library">
+    <div class="section-head">
+      <div><h2>动作视频库</h2><div class="hint">先看视频再练。每个动作都有 B 站主视频和备选视频，链接在新标签页打开。</div></div>
+    </div>
+    <div class="filterbar" id="filters"></div>
+    <div class="lib-grid" id="lib-grid"></div>
+  </section>
+
+  <section id="routine">
+    <div class="section-head">
+      <div><h2>每天 8 分钟“办公/游戏复位”</h2><div class="hint">每 30–45 分钟一次；至少每小时起身一次。久坐不适时先调整坐姿和坐垫。</div></div>
+    </div>
+    <div class="routine">
+      <div class="step"><strong>1 · 收下巴</strong><span>坐直，后脑勺向后上方延伸，下颌微收，停 5 秒 × 10 次。</span></div>
+      <div class="step"><strong>2 · 靠墙滑臂</strong><span>后脑勺、上背、臀部轻贴墙，手臂贴墙上滑 × 8 次。</span></div>
+      <div class="step"><strong>3 · 门框胸肌拉伸</strong><span>前臂贴门框，身体前移到胸部有拉伸感，30 秒/侧。</span></div>
+      <div class="step"><strong>4 · 站起来走 2 分钟</strong><span>看远处、活动肩颈和髋部，顺便检查坐垫是否压尾骨。</span></div>
+    </div>
+  </section>
+
+  <section class="card alert" id="safety">
+    <h3>安全边界与就医信号</h3>
+    <p>这不是医学诊断，网页内容不能替代体格检查和影像。训练以不痛、不憋气、不麻木为前提。</p>
+    <ul class="clean">
+      <li>颈部出现手臂麻木、放射痛、进行性无力、头晕 → 停止颈部训练并就医</li>
+      <li>腰骶/尾骨区域疼痛 2–4 周无改善，或红肿发热、排便剧痛、大小便异常、鞍区麻木 → 骨科/康复科</li>
+      <li>过头推举有肩夹痛 → 改地雷管推举或暂停，不硬顶</li>
+      <li>打鼾、憋气、晨起头痛、白天嗜睡 → 睡眠门诊筛查</li>
+      <li>持续或进行性“无力” → 神经内科/骨科评估</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><div><h2>复评清单</h2><div class="hint">第 4 周和第 8 周各做一次，勾选完成项。</div></div></div>
+    <div class="checklist" id="checklist"></div>
+  </section>
+
+  <footer>
+    <p>体态训练网页 · 视频链接指向 B 站，版权归原 UP 主所有；动作有疼痛时以停止为准。</p>
+  </footer>
+</main>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <div class="modal-top">
+      <div><div class="cat" id="modal-cat"></div><h3 id="modal-title"></h3></div>
+      <button class="close" id="modal-close" aria-label="关闭">×</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="data/app-data.js"></script>
+<script>
+const state = { week: 0, day: null, filter: '全部' };
+let EXERCISES = [], CALENDAR = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId = id => EXERCISES.find(x => x.id === id);
+const biliUrl = bvid => `https://www.bilibili.com/video/${bvid}`;
+const WEEK_NAMES = ['周一','周二','周三','周四','周五','周六','周日'];
+
+function videoLinks(ex) {
+  const vids = [ex.bili, ex.alt].filter(Boolean);
+  return vids.map((v, i) => `
+    <a class="video-link" href="${biliUrl(v.bvid)}" target="_blank" rel="noopener noreferrer">
+      <div class="vtitle">${i === 0 ? '主视频' : '备选'} · ${esc(v.title)}</div>
+      <div class="vmeta">${esc(v.author)} · ${esc(v.duration)} · B 站 ${esc(v.bvid)} · 在新标签打开</div>
+    </a>`).join('');
+}
+
+function exerciseRow(ex) {
+  return `<div class="ex-row">
+    <div><h4>${esc(ex.name)}</h4><div class="meta">${esc(ex.sets)} · ${esc(ex.target)}</div></div>
+    <div class="btns"><button class="btn primary" data-ex="${esc(ex.id)}">看视频</button></div>
+  </div>`;
+}
+
+function openExercise(id) {
+  const ex = byId(id); if (!ex) return;
+  $('#modal-cat').textContent = ex.category;
+  $('#modal-title').textContent = ex.name;
+  $('#modal-body').innerHTML = `
+    <div class="video-box">${videoLinks(ex)}</div>
+    <h4>动作目标</h4><p>${esc(ex.target)}</p>
+    <h4>组数次数</h4><p>${esc(ex.sets)}</p>
+    <h4>动作要点</h4><ul>${ex.cues.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+    <h4>常见错误</h4><ul>${ex.mistakes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+    <div class="warning-note">先看视频、再空手做 2 次。出现疼痛、麻木、头晕或肩夹痛时立即停止，不要硬顶。</div>`;
+  $('#modal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() { $('#modal').classList.add('hidden'); document.body.style.overflow = ''; }
+
+function weekData() { return CALENDAR.weeks[state.week]; }
+function renderWeekTabs() {
+  $('#week-tabs').innerHTML = CALENDAR.weeks.map((w, i) => `
+    <button class="week-tab ${i===state.week?'active':''}" data-week="${i}">
+      第 ${w.week} 周 <small>${esc(w.phase)} · ${esc(w.rpe)}</small>
+    </button>`).join('');
+}
+function renderWeek() {
+  const w = weekData();
+  $('#week-detail').innerHTML = `<h3>第 ${w.week} 周 <span class="phase">${esc(w.phase)}</span></h3>
+    <p>重点：${esc(w.focus)} · 强度：${esc(w.rpe)}</p>
+    <p class="hint">每天 45–60 分钟。前 2 周 RPE 6，第 3–4 周 RPE 7，第 5–8 周 RPE 7–8。</p>`;
+  $('#day-grid').innerHTML = w.days.map((d, i) => {
+    const clickable = d.items.length > 0;
+    return `<div class="day ${clickable?'pick':''} ${d.type==='休息'?'rest':''}" data-day="${i}">
+      <div class="dow">${WEEK_NAMES[i]} · 第 ${d.d} 天</div>
+      <h4>${esc(d.type)}</h4>
+      <div class="note">${esc(d.note)}</div>
+      ${clickable ? `<div class="note" style="margin-top:8px;color:var(--accent)">${d.items.length} 个动作 · 点击查看</div>` : ''}
+    </div>`;
+  }).join('');
+  const pick = w.days.find(d => d.items.length > 0) || w.days[0];
+  renderDay(w.days.indexOf(pick));
+}
+function renderDay(i) {
+  const d = weekData().days[i]; if (!d) return;
+  state.day = i;
+  const items = d.items.map(byId).filter(Boolean);
+  $('#day-detail').innerHTML = `<h3>${WEEK_NAMES[i]} · ${esc(d.type)}</h3>
+    <p>${esc(d.note)}</p>
+    <div class="exercise-list">${items.length ? items.map(exerciseRow).join('') : '<p>今天不训练，散步、睡觉、放松即可。</p>'}</div>`;
+}
+function renderToday() {
+  const w = CALENDAR.weeks[0];
+  const d = w.days[0];
+  $('#today-title').textContent = `第 ${w.week} 周 ${WEEK_NAMES[0]} · ${d.type}`;
+  $('#today-note').textContent = `${w.focus} · ${d.note}`;
+  $('#today-chips').innerHTML = [w.phase, w.rpe, '45–60 分钟', '久坐不适时改胸支撑/站姿'].map(x => `<span class="chip">${esc(x)}</span>`).join('');
+  $('#today-open').onclick = () => {
+    state.week = 0; state.day = 0; renderWeekTabs(); renderWeek(); renderDay(0);
+    document.querySelector('#calendar').scrollIntoView({behavior:'smooth'});
+  };
+}
+function renderFilters() {
+  const cats = ['全部', ...Array.from(new Set(EXERCISES.map(x => x.category)))];
+  $('#filters').innerHTML = cats.map(c => `<button class="filter ${c===state.filter?'active':''}" data-filter="${esc(c)}">${esc(c)}</button>`).join('');
+}
+function renderLibrary() {
+  const list = EXERCISES.filter(x => state.filter === '全部' || x.category === state.filter);
+  $('#lib-grid').innerHTML = list.map(ex => `
+    <article class="lib-card">
+      <div class="cat">${esc(ex.category)}</div>
+      <h4>${esc(ex.name)}</h4>
+      <div class="target">${esc(ex.sets)} · ${esc(ex.target)}</div>
+      <details><summary>动作要点</summary><ul>${ex.cues.slice(0,3).map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>
+      <details><summary>常见错误</summary><ul>${ex.mistakes.map(c => `<li>${esc(c)}</li>`).join('')}</ul></details>
+      <div class="lib-actions">
+        <button class="btn primary" data-ex="${esc(ex.id)}">看视频</button>
+        <a class="btn" href="${biliUrl(ex.bili.bvid)}" target="_blank" rel="noopener noreferrer">B 站打开</a>
+      </div>
+    </article>`).join('');
+}
+function renderChecklist() {
+  const items = [
+    ['4 周复评', '体重周均、腰围、同一机位照片、颈肩疲劳 0–10、久坐不适 0–10'],
+    ['8 周复评', '对比初始照片和视频；评估肩背姿态、睡眠和训练重量'],
+    ['补拍标准照', '正面/背面/左右侧面全身照，赤脚，平视，手机肚脐高度'],
+    ['补拍动作视频', '走路、深蹲、过头举、单腿站立，各 10–15 秒'],
+    ['医疗信号复核', '如出现麻木、放射痛、进行性无力、大小便异常，先就医再训练']
+  ];
+  $('#checklist').innerHTML = items.map(([t, s], i) => `<div class="check"><input type="checkbox" id="ck${i}"><label for="ck${i}">${esc(t)}<small>${esc(s)}</small></label></div>`).join('');
+}
+
+document.addEventListener('click', e => {
+  const tab = e.target.closest('.week-tab');
+  if (tab) { state.week = +tab.dataset.week; renderWeekTabs(); renderWeek(); return; }
+  const day = e.target.closest('.day.pick');
+  if (day) { renderDay(+day.dataset.day); return; }
+  const exBtn = e.target.closest('[data-ex]');
+  if (exBtn) { openExercise(exBtn.dataset.ex); return; }
+  const filt = e.target.closest('.filter');
+  if (filt) { state.filter = filt.dataset.filter; renderFilters(); renderLibrary(); return; }
+  if (e.target.id === 'modal' || e.target.closest('#modal-close')) closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+const loadData = window.EXERCISES && window.CALENDAR
+  ? Promise.resolve([window.EXERCISES, window.CALENDAR])
+  : Promise.all([
+      fetch('data/exercises.json').then(r => { if(!r.ok) throw new Error('exercises.json'); return r.json(); }),
+      fetch('data/calendar.json').then(r => { if(!r.ok) throw new Error('calendar.json'); return r.json(); })
+    ]);
+loadData.then(([ex, cal]) => {
+  EXERCISES = ex; CALENDAR = cal;
+  renderToday(); renderWeekTabs(); renderWeek(); renderFilters(); renderLibrary(); renderChecklist();
+}).catch(err => {
+  $('#today-title').textContent = '数据加载失败';
+  $('#today-note').textContent = '请检查 data/app-data.js 是否随站点一起发布。';
+  console.error(err);
+});
+</script>
+</body>
+</html>
