@@ -50,6 +50,14 @@ ul{margin:6px 0;padding-left:18px}
 li{margin:3px 0}
 .foot{color:var(--muted);font-size:12px;margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
 .warn{background:#2a1b19;border:1px solid #5a3d3a;border-radius:10px;padding:10px 12px;font-size:13px;color:#ffd1cc;margin-top:12px}
+.logrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.logrow label{font-size:12px;color:var(--muted);display:block;margin-bottom:2px}
+.logrow input{width:100%;background:#121712;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 9px;font-size:13px}
+textarea.log{width:100%;background:#121712;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 9px;font-size:13px;margin-top:8px;resize:vertical;min-height:44px}
+.btn{background:#1d2b22;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;margin-top:8px}
+.btn:hover{border-color:var(--accent)}
+.logs .row{border-bottom:1px solid var(--line);padding:8px 0;font-size:13px}
+.logs .row b{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -69,6 +77,24 @@ li{margin:3px 0}
   </div>
 
   <div class="warn">有疼痛、麻木、头晕或肩夹痛就停，不硬顶；久坐不适时用坐垫、别瘫坐。</div>
+
+  <details id="log-panel">
+    <summary>训练日志（每天 30 秒）</summary>
+    <div class="body">
+      <div class="logrow">
+        <div><label>颈肩疲劳 0–10</label><input id="log-neck" type="number" min="0" max="10" placeholder="如 3"></div>
+        <div><label>久坐不适 0–10</label><input id="log-coccyx" type="number" min="0" max="10" placeholder="如 2"></div>
+      </div>
+      <div class="logrow">
+        <div><label>睡眠（小时）</label><input id="log-sleep" type="number" min="0" max="16" step="0.5" placeholder="如 7"></div>
+        <div><label>步数</label><input id="log-steps" type="number" min="0" placeholder="如 8000"></div>
+      </div>
+      <textarea class="log" id="log-note" placeholder="备注：哪组做不动、哪里酸、今天状态…"></textarea>
+      <button class="btn" id="log-save">保存今天</button>
+      <button class="btn" id="log-export">导出记录</button>
+      <div class="logs" id="log-list" style="margin-top:10px"></div>
+    </div>
+  </details>
 
   <details>
     <summary>8 周日历</summary>
@@ -90,11 +116,11 @@ li{margin:3px 0}
         <li>过头推举有肩夹痛 → 改地雷管推举或暂停</li>
         <li>持续或进行性“无力” → 神经内科/骨科评估</li>
       </ul>
-      <p>视频链接指向 B 站，版权归原 UP 主所有。勾选状态保存在本机浏览器。</p>
+      <p>视频链接指向 B 站，版权归原 UP 主所有。勾选和日志保存在本机浏览器，可用“导出记录”备份。</p>
     </div>
   </details>
 
-  <div class="foot">先看视频 → 空手做 2 次 → 按组次练 → 勾选完成</div>
+  <div class="foot">先看视频 → 空手做 2 次 → 按组次练 → 勾选完成 → 存日志</div>
 </div>
 <script src="data/app-data.js"></script>
 <script>
@@ -103,9 +129,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const DAYS=['周一','周二','周三','周四','周五','周六','周日'];
 const bili=bv=>`https://www.bilibili.com/video/${bv}`;
 const byId=id=>window.EXERCISES.find(x=>x.id===id);
+const START=new Date(window.CALENDAR.startDate+'T00:00:00');
 let week=0, day=(new Date().getDay()+6)%7, filter='全部';
+function todayIdx(){const diff=Math.floor((new Date(new Date().toDateString())-START)/86400000);return Math.max(0,Math.min(55,diff));}
 try{week=+localStorage.getItem('wk')||0;day=+localStorage.getItem('dy')??day;}catch(e){}
 const cur=()=>window.CALENDAR.weeks[week];
+const dateOf=(w,d)=>new Date(START.getTime()+(w*7+d)*86400000).toISOString().slice(0,10);
+const keyOf=(w,d)=>dateOf(w,d);
 
 function render(){
   const w=cur(), d=w.days[day];
@@ -144,21 +174,55 @@ function renderLib(){
       <ul>${ex.mistakes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
     </div></details></div>`).join('');
 }
-$('#prevwk').onclick=()=>{week=Math.max(0,week-1);localStorage.setItem('wk',week);render();};
-$('#nextwk').onclick=()=>{week=Math.min(7,week+1);localStorage.setItem('wk',week);render();};
+function loadLog(){
+  const k=keyOf(week,day);
+  const v=JSON.parse(localStorage.getItem('log:'+k)||'{}');
+  $('#log-neck').value=v.neck??'';$('#log-coccyx').value=v.coccyx??'';
+  $('#log-sleep').value=v.sleep??'';$('#log-steps').value=v.steps??'';
+  $('#log-note').value=v.note??'';
+  renderLogList();
+}
+function renderLogList(){
+  const rows=[];
+  for(let i=0;i<window.CALENDAR.weeks.length*7;i++){
+    const k=new Date(START.getTime()+i*86400000).toISOString().slice(0,10);
+    const v=JSON.parse(localStorage.getItem('log:'+k)||'{}');
+    if(v && Object.keys(v).length) rows.push({k,v});
+  }
+  rows.sort((a,b)=>b.k.localeCompare(a.k));
+  $('#log-list').innerHTML=rows.length?rows.map(r=>`<div class="row"><b>${r.k}</b> 疲劳 ${r.v.neck??'–'} · 不适 ${r.v.coccyx??'–'} · 睡 ${r.v.sleep??'–'}h · 步 ${r.v.steps??'–'}${r.v.note?'<br>'+esc(r.v.note):''}</div>`).join(''):'<div style="color:var(--muted)">还没有记录。</div>';
+}
+$('#prevwk').onclick=()=>{week=Math.max(0,week-1);localStorage.setItem('wk',week);render();loadLog();};
+$('#nextwk').onclick=()=>{week=Math.min(7,week+1);localStorage.setItem('wk',week);render();loadLog();};
 document.addEventListener('click',e=>{
-  const db=e.target.closest('.daybtn'); if(db){day=+db.dataset.d;localStorage.setItem('dy',day);render();return;}
+  const db=e.target.closest('.daybtn'); if(db){day=+db.dataset.d;localStorage.setItem('dy',day);render();loadLog();return;}
   const f=e.target.closest('.mini button'); if(f){filter=f.textContent;renderFilters();renderLib();return;}
 });
 $('#exlist').addEventListener('change',e=>{
   const c=e.target.closest('input[data-id]'); if(!c)return;
   localStorage.setItem('done:'+c.dataset.id,c.checked); render();
 });
+$('#log-save').onclick=()=>{
+  const k=keyOf(week,day);
+  const v={neck:$('#log-neck').value,coccyx:$('#log-coccyx').value,sleep:$('#log-sleep').value,steps:$('#log-steps').value,note:$('#log-note').value};
+  localStorage.setItem('log:'+k,JSON.stringify(v));
+  loadLog();
+};
+$('#log-export').onclick=()=>{
+  const rows=[];
+  for(let i=0;i<window.CALENDAR.weeks.length*7;i++){
+    const k=new Date(START.getTime()+i*86400000).toISOString().slice(0,10);
+    const v=JSON.parse(localStorage.getItem('log:'+k)||'{}');
+    if(v && Object.keys(v).length) rows.push(k+'\t'+(v.neck??'')+'\t'+(v.coccyx??'')+'\t'+(v.sleep??'')+'\t'+(v.steps??'')+'\t'+(v.note??'').replace(/\n/g,' '));
+  }
+  const blob=new Blob(['日期\t颈肩疲劳\t久坐不适\t睡眠h\t步数\t备注\n'+rows.join('\n')],{type:'text/tab-separated-values;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='训练日志.tsv';a.click();
+};
 function renderFilters(){
   const cats=['全部',...new Set(window.EXERCISES.map(x=>x.category))];
   $('#filters').innerHTML=cats.map(c=>`<button class="${c===filter?'on':''}">${esc(c)}</button>`).join('');
 }
-renderFilters(); render();
+renderFilters(); render(); loadLog();
 </script>
 </body>
 </html>

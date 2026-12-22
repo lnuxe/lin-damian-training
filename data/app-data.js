@@ -305,7 +305,7 @@ window.EXERCISES = [
       "腰拱起",
       "动作太快",
       "憋气",
-      "久坐不适时直接压尾骨区域"
+      "尾骨痛时直接压尾骨"
     ],
     "bili": {
       "bvid": "BV12eUxzREh2",
@@ -748,12 +748,12 @@ window.EXERCISES = [
   }
 ];
 window.CALENDAR = {
-  "startDate": "2026-12-22",
+  "startDate": "2026-12-21",
   "weeks": [
     {
       "week": 1,
       "phase": "适应期",
-      "focus": "建立动作质量、减少久坐压力、固定睡眠",
+      "focus": "建立动作质量、尾骨减负、睡眠固定",
       "rpe": "RPE 6",
       "days": [
         {
@@ -1001,7 +1001,7 @@ window.CALENDAR = {
           "d": 7,
           "type": "休息",
           "items": [],
-          "note": "检查久坐不适是否下降"
+          "note": "检查尾骨痛是否下降"
         }
       ]
     },
