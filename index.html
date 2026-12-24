@@ -30,6 +30,8 @@ h1{font-size:22px;margin:0}
 .ex.done .name{opacity:.5;text-decoration:line-through}
 .vbtn{background:#1d2b22;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;font-size:13px;text-decoration:none;white-space:nowrap}
 .vbtn:hover{border-color:var(--accent)}
+.player{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:6px}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 details{border:1px solid var(--line);border-radius:12px;background:rgba(22,28,24,.8);margin-top:10px;overflow:hidden;backdrop-filter:blur(6px)}
 summary{cursor:pointer;padding:12px 14px;font-size:14px;font-weight:600;list-style:none}
 summary::before{content:"▸ ";color:var(--accent)}
@@ -128,6 +130,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DAYS=['周一','周二','周三','周四','周五','周六','周日'];
 const bili=bv=>`https://www.bilibili.com/video/${bv}`;
+const embedUrl=bv=>`https://player.bilibili.com/player.html?bvid=${bv}&autoplay=0&danmaku=0&high_quality=1`;
+function playerHTML(bv,label=''){return `<div class="player"><iframe src="${embedUrl(bv)}" scrolling="no" frameborder="no" allowfullscreen="true" title="${label}"></iframe></div>`;}
 const byId=id=>window.EXERCISES.find(x=>x.id===id);
 const START=new Date(window.CALENDAR.startDate+'T00:00:00');
 let week=0, day=(new Date().getDay()+6)%7, filter='全部';
@@ -151,7 +155,7 @@ function render(){
     return `<div class="ex ${done?'done':''}">
       <input type="checkbox" data-id="${ex.id}" ${done?'checked':''}>
       <div class="name"><b>${esc(ex.name)}</b><small>${esc(ex.sets)}</small></div>
-      <a class="vbtn" href="${bili(ex.bili.bvid)}" target="_blank" rel="noopener">▶ 视频</a>
+      <button class="vbtn" data-play="${esc(ex.id)}">▶ 视频</button>
     </div>`;
   }).join(''):'<p style="color:var(--muted)">今天休息：散步、睡觉、放松。</p>';
   renderCal();
@@ -168,7 +172,7 @@ function renderLib(){
   const list=window.EXERCISES.filter(x=>filter==='全部'||x.category===filter);
   $('#lib').innerHTML=list.map(ex=>`<div class="exlib"><div class="top">
     <b>${esc(ex.name)}</b><span class="sets">${esc(ex.sets)}</span>
-    <a class="vbtn" href="${bili(ex.bili.bvid)}" target="_blank" rel="noopener">▶</a></div>
+    <button class="vbtn" data-play="${esc(ex.id)}">▶</button></div>
     <details><summary>要点 / 错误</summary><div class="body">
       <ul>${ex.cues.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
       <ul>${ex.mistakes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
@@ -197,6 +201,18 @@ $('#nextwk').onclick=()=>{week=Math.min(7,week+1);localStorage.setItem('wk',week
 document.addEventListener('click',e=>{
   const db=e.target.closest('.daybtn'); if(db){day=+db.dataset.d;localStorage.setItem('dy',day);render();loadLog();return;}
   const f=e.target.closest('.mini button'); if(f){filter=f.textContent;renderFilters();renderLib();return;}
+  const pb=e.target.closest('[data-play]');
+  if(pb){
+    const id=pb.dataset.play, ex=byId(id); if(!ex)return;
+    const card=pb.closest('.ex')||pb.closest('.exlib');
+    const old=card.querySelector('.player');
+    if(old){old.remove(); return;}
+    if(card.querySelector('.player'))return;
+    const wrap=document.createElement('div');
+    wrap.innerHTML=playerHTML(ex.bili.bvid, ex.name);
+    card.appendChild(wrap.firstChild);
+    return;
+  }
 });
 $('#exlist').addEventListener('change',e=>{
   const c=e.target.closest('input[data-id]'); if(!c)return;

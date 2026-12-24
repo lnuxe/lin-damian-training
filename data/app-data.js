@@ -17,16 +17,16 @@ window.EXERCISES = [
       "快速甩头"
     ],
     "bili": {
-      "bvid": "BV1PJ411b7w9",
-      "title": "复动肌骨，颈深屈肌训练动作讲解",
-      "author": "复动肌骨",
-      "duration": "0:35"
+      "bvid": "BV1gZJ7zKE8r",
+      "title": "每天靠墙收下巴，告别颈痛，脖子变挺拔",
+      "author": "女申请打卡",
+      "duration": "0:34"
     },
     "alt": {
-      "bvid": "BV1UX4y137UU",
-      "title": "收下巴 Chin Tucks",
-      "author": "Dynamis潜能体育",
-      "duration": "0:18"
+      "bvid": "BV1HTP4zMEJL",
+      "title": "深层颈屈肌训练",
+      "author": "TBT武汉肌肉松解馆",
+      "duration": "2:20"
     }
   },
   {
@@ -53,10 +53,10 @@ window.EXERCISES = [
       "duration": "1:28"
     },
     "alt": {
-      "bvid": "BV1ob2YBvEcT",
-      "title": "靠墙滑动——改善驼背",
-      "author": "HEY体态研究所",
-      "duration": "0:32"
+      "bvid": "BV1p4411F77D",
+      "title": "【纠正体态】3步教你快速告别圆肩驼背!",
+      "author": "帅soserious",
+      "duration": "10:15"
     }
   },
   {
@@ -108,11 +108,16 @@ window.EXERCISES = [
     ],
     "bili": {
       "bvid": "BV1cLszeYEHe",
-      "title": "张博士教你门框拉伸，矫正圆肩驼背体态",
+      "title": "【体态矫正】张博士教你门框拉伸，矫正圆肩驼背体态",
       "author": "张博士体态康复",
       "duration": "0:34"
     },
-    "alt": null
+    "alt": {
+      "bvid": "BV1HU9MBcEdA",
+      "title": "门框胸肌拉伸",
+      "author": "佛山脊柱健康专家",
+      "duration": "0:27"
+    }
   },
   {
     "id": "foam-roller-thoracic",
@@ -138,10 +143,10 @@ window.EXERCISES = [
       "duration": "2:55"
     },
     "alt": {
-      "bvid": "BV1a14y1M793",
-      "title": "圆肩驼背改善｜泡沫轴+杠铃胸椎伸展",
-      "author": "周旋Randy",
-      "duration": "1:35"
+      "bvid": "BV1HP411H7t8",
+      "title": "9分钟跟练版泡沫轴放松肩背，缓解后背僵硬，改善不良体态圆肩驼背头前引",
+      "author": "黄君之",
+      "duration": "9:44"
     }
   },
   {
@@ -167,7 +172,12 @@ window.EXERCISES = [
       "author": "SISFIT运动康复",
       "duration": "2:35"
     },
-    "alt": null
+    "alt": {
+      "bvid": "BV1pe41127xk",
+      "title": "肩膀训练指南｜打造3D肩膀｜绳索面拉 (保姆级教程)",
+      "author": "ALEX健身频道",
+      "duration": "8:32"
+    }
   },
   {
     "id": "goblet-squat",
@@ -223,10 +233,10 @@ window.EXERCISES = [
       "duration": "0:57"
     },
     "alt": {
-      "bvid": "BV1Q44y1Z7Xq",
-      "title": "30秒教会你如何做一个标准的罗马尼亚硬拉",
-      "author": "UP健身",
-      "duration": "0:42"
+      "bvid": "BV1hauq6EEfW",
+      "title": "罗马尼亚硬拉动作，希望对大家有所帮助！！",
+      "author": "谭成义",
+      "duration": "10:59"
     }
   },
   {
@@ -283,10 +293,10 @@ window.EXERCISES = [
       "duration": "10:45"
     },
     "alt": {
-      "bvid": "BV1kF411F7YG",
-      "title": "臀腿塑形王牌动作，臀桥教学",
-      "author": "MidoriLau",
-      "duration": "3:31"
+      "bvid": "BV1Pg7m6XEte",
+      "title": "国家队员这样做臀桥！腰膝不适必练",
+      "author": "孔博士工作室",
+      "duration": "5:24"
     }
   },
   {
@@ -308,16 +318,16 @@ window.EXERCISES = [
       "尾骨痛时直接压尾骨"
     ],
     "bili": {
-      "bvid": "BV12eUxzREh2",
-      "title": "死虫式练核心，护腰",
-      "author": "走刀口1031",
-      "duration": "1:28"
+      "bvid": "BV1zYL8zTEcV",
+      "title": "死虫式｜腰痛自救铂金动作，看这亿篇就够了",
+      "author": "李款医生",
+      "duration": "8:39"
     },
     "alt": {
-      "bvid": "BV1i1w7zYEyh",
-      "title": "10分钟核心跟练「死虫」",
-      "author": "Kyle教练不划水",
-      "duration": "10:23"
+      "bvid": "BV1RXdUBiEsa",
+      "title": "一个标准的死虫式动作",
+      "author": "哆戛酱-不是阿里嘎多",
+      "duration": "1:23"
     }
   },
   {
@@ -344,10 +354,10 @@ window.EXERCISES = [
       "duration": "6:05"
     },
     "alt": {
-      "bvid": "BV1YT421y7Hm",
-      "title": "侧向平板支撑 Side Plank",
-      "author": "跟练健身Online",
-      "duration": "1:38"
+      "bvid": "BV1bx41177cs",
+      "title": "如何进步侧面平板支撑",
+      "author": "黄博士爱健康",
+      "duration": "1:35"
     }
   },
   {
@@ -373,7 +383,12 @@ window.EXERCISES = [
       "author": "伽一的瑜伽生活",
       "duration": "3:21"
     },
-    "alt": null
+    "alt": {
+      "bvid": "BV1D4411L7Bi",
+      "title": "猫牛式5分钟，让你清爽一整天！",
+      "author": "洗衣机推荐2026-",
+      "duration": "2:42"
+    }
   },
   {
     "id": "hip-90-90",
@@ -398,7 +413,12 @@ window.EXERCISES = [
       "author": "李也liye",
       "duration": "3:48"
     },
-    "alt": null
+    "alt": {
+      "bvid": "BV1a7zFBEEo6",
+      "title": "90/90髋关节拉伸做不好？原因竟然是它！",
+      "author": "举铁的马里奥",
+      "duration": "2:53"
+    }
   },
   {
     "id": "band-external-rotation",
@@ -423,7 +443,12 @@ window.EXERCISES = [
       "author": "运动康复小树老师",
       "duration": "0:56"
     },
-    "alt": null
+    "alt": {
+      "bvid": "BV1NuUVBvEoT",
+      "title": "热身动作推荐，弹力带肩外旋",
+      "author": "济南哇偶健身",
+      "duration": "2:09"
+    }
   },
   {
     "id": "lat-pulldown",
@@ -473,16 +498,16 @@ window.EXERCISES = [
       "头部前伸"
     ],
     "bili": {
+      "bvid": "BV162LJz2ExP",
+      "title": "练背没感觉？先做胸部支撑划船",
+      "author": "JTK健身",
+      "duration": "2:33"
+    },
+    "alt": {
       "bvid": "BV1biev6NEq9",
       "title": "胸部支撑哑铃划船",
       "author": "JTK健身知识库",
       "duration": "0:23"
-    },
-    "alt": {
-      "bvid": "BV1v34y1h7UW",
-      "title": "哑铃俯身划船！新手强烈推荐",
-      "author": "萝卜大神Robert",
-      "duration": "1:22"
     }
   },
   {
@@ -568,7 +593,12 @@ window.EXERCISES = [
       "author": "Gandy__",
       "duration": "3:35"
     },
-    "alt": null
+    "alt": {
+      "bvid": "BV1n8411j7uE",
+      "title": "哑铃动作指南｜肩膀侧平举(家庭训练/新手指南)",
+      "author": "ALEX健身频道",
+      "duration": "13:07"
+    }
   },
   {
     "id": "serratus-wall-push",
@@ -594,10 +624,10 @@ window.EXERCISES = [
       "duration": "2:48"
     },
     "alt": {
-      "bvid": "BV1LtmUzNE2v",
-      "title": "千万别练前锯，不然我怕你体态越来越好",
-      "author": "体德健身教练培训",
-      "duration": "1:02"
+      "bvid": "BV1hU411U7eb",
+      "title": "【超详细重制版】鲨鱼线·前锯肌 专项训练极致教学",
+      "author": "MuscleUp街头健身",
+      "duration": "6:33"
     }
   },
   {
@@ -654,10 +684,10 @@ window.EXERCISES = [
       "duration": "1:21"
     },
     "alt": {
-      "bvid": "BV1VUB1YHEcK",
-      "title": "哑铃负重行走 农夫行走",
-      "author": "跟练健身Online",
-      "duration": "1:25"
+      "bvid": "BV1gDSLYZEfQ",
+      "title": "非常好的核心训练动作，农夫行走",
+      "author": "大业健身",
+      "duration": "3:26"
     }
   },
   {
@@ -710,15 +740,15 @@ window.EXERCISES = [
     ],
     "bili": {
       "bvid": "BV13h411E7wV",
-      "title": "保姆级教程｜哑铃划船——多方位打造宽背",
+      "title": "【保姆级教程】哑铃划船——多方位打造宽背",
       "author": "Gandy__",
       "duration": "9:06"
     },
     "alt": {
-      "bvid": "BV1ij411H773",
-      "title": "哑铃划船详解",
-      "author": "凯圣王",
-      "duration": "8:12"
+      "bvid": "BV1Vh411775b",
+      "title": "单臂哑铃划船——正确做法（全程无废话）",
+      "author": "Gandy__",
+      "duration": "4:03"
     }
   },
   {
@@ -744,7 +774,12 @@ window.EXERCISES = [
       "author": "安大雄",
       "duration": "11:01"
     },
-    "alt": null
+    "alt": {
+      "bvid": "BV1srUUzJEEN",
+      "title": "腹式呼吸8组，可以改善心肺功能，放松助眠",
+      "author": "走刀口1031",
+      "duration": "1:12"
+    }
   }
 ];
 window.CALENDAR = {
