@@ -60,6 +60,19 @@ textarea.log{width:100%;background:#121712;border:1px solid var(--line);color:va
 .btn:hover{border-color:var(--accent)}
 .logs .row{border-bottom:1px solid var(--line);padding:8px 0;font-size:13px}
 .logs .row b{color:var(--accent)}
+.hr{height:1px;background:var(--line);margin:12px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+.kv b{color:var(--text);font-weight:600}
+.kv span{color:var(--muted)}
+.pillrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pill{font-size:12px;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.checklist{list-style:none;padding:0;margin:6px 0}
+.checklist li{padding-left:20px;position:relative}
+.checklist li::before{content:"✓";position:absolute;left:0;color:var(--accent)}
+table.diet{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+table.diet th,table.diet td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+table.diet th{color:var(--text);font-weight:600}
+table.diet td{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -98,13 +111,57 @@ textarea.log{width:100%;background:#121712;border:1px solid var(--line);color:va
     </div>
   </details>
 
+  <details id="diet-panel">
+    <summary>饮食与减脂（可直接照吃）</summary>
+    <div class="body">
+      <div class="pillrow">
+        <span class="pill">约 2000–2100 kcal/天</span>
+        <span class="pill">蛋白质 130–150 g</span>
+        <span class="pill">每周 −0.3~0.5 kg</span>
+      </div>
+      <table class="diet">
+        <tr><th>餐次</th><th>蛋白质</th><th>怎么吃</th></tr>
+        <tr><td>早餐</td><td>25–30 g</td><td>2 个鸡蛋 + 250 ml 牛奶/无糖酸奶 + 燕麦 50 g 或全麦面包 2 片</td></tr>
+        <tr><td>午餐</td><td>40–45 g</td><td>米饭 150–200 g + 鸡胸/瘦牛肉/鱼 150 g + 蔬菜 2 拳</td></tr>
+        <tr><td>加餐</td><td>15–20 g</td><td>无糖酸奶 / 蛋白粉 1 勺 / 2 个鸡蛋（训练前 1–2 小时）</td></tr>
+        <tr><td>晚餐</td><td>40–45 g</td><td>主食 100–150 g + 瘦肉/鱼/豆腐 150 g + 蔬菜 2 拳</td></tr>
+        <tr><td>训练后</td><td>20–25 g</td><td>蛋白粉 / 牛奶 300 ml + 香蕉 1 根</td></tr>
+      </table>
+      <div class="hr"></div>
+      <ul class="checklist">
+        <li>含糖饮料、奶茶、夜宵、酒精、零食：先减到每周 1–2 次</li>
+        <li>外卖：米饭减半、加一份肉、少油</li>
+        <li>咖啡因：下午 2 点后不喝咖啡/浓茶，服务入睡</li>
+        <li>体重每周固定时间称，取 7 天平均；腰围每 2 周量一次</li>
+        <li>不需要断碳、不需要水煮、不需要局部减脂；蛋白粉可选，肌酸 3–5 g/天可选</li>
+      </ul>
+      <div class="hr"></div>
+      <div style="color:var(--muted);font-size:12.5px">睡眠不足会升高饥饿感；先固定起床时间。若长期打鼾、憋气、晨起头痛、白天嗜睡，建议睡眠门诊筛查。</div>
+    </div>
+  </details>
+
+  <details id="downgrade-panel">
+    <summary>今天状态差？降级规则</summary>
+    <div class="body">
+      <ul class="checklist">
+        <li>睡眠 &lt; 6 小时，或颈肩疲劳 ≥ 6/10：只做热身 + 2 个主项 + 拉伸，30 分钟收工</li>
+        <li>连续 2 天睡眠 &lt; 6 小时：第 2 天改为主动恢复（步行 + 呼吸）</li>
+        <li>尾骨痛 ≥ 5/10：跳过分腿蹲、划船类压迫动作，改臀桥、死虫、胸支撑划船</li>
+        <li>颈肩出现放射痛、麻木、头晕：当天停止颈部训练并就医评估</li>
+        <li>每周至少保留 1 个完全休息日，不补练、不欠账</li>
+      </ul>
+      <div class="hr"></div>
+      <div style="color:var(--muted);font-size:12.5px">5 练是满分版本，不是及格线。恢复跟不上时，完成度比强度重要。</div>
+    </div>
+  </details>
+
   <details>
     <summary>8 周日历</summary>
     <div class="body" id="calbody"></div>
   </details>
 
   <details>
-    <summary>动作库（26 个）</summary>
+    <summary>动作库（30 个）</summary>
     <div class="body"><div class="mini" id="filters"></div><div id="lib"></div></div>
   </details>
 
@@ -138,7 +195,8 @@ let week=0, day=(new Date().getDay()+6)%7, filter='全部';
 function todayIdx(){const diff=Math.floor((new Date(new Date().toDateString())-START)/86400000);return Math.max(0,Math.min(55,diff));}
 const ti=todayIdx(); week=Math.floor(ti/7); day=ti%7;
 const cur=()=>window.CALENDAR.weeks[week];
-const dateOf=(w,d)=>new Date(START.getTime()+(w*7+d)*86400000).toISOString().slice(0,10);
+const fmtDate=dt=>`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+const dateOf=(w,d)=>fmtDate(new Date(START.getTime()+(w*7+d)*86400000));
 const keyOf=(w,d)=>dateOf(w,d);
 
 function render(){
@@ -189,7 +247,7 @@ function loadLog(){
 function renderLogList(){
   const rows=[];
   for(let i=0;i<window.CALENDAR.weeks.length*7;i++){
-    const k=new Date(START.getTime()+i*86400000).toISOString().slice(0,10);
+    const k=fmtDate(new Date(START.getTime()+i*86400000));
     const v=JSON.parse(localStorage.getItem('log:'+k)||'{}');
     if(v && Object.keys(v).length) rows.push({k,v});
   }
@@ -226,7 +284,7 @@ $('#log-save').onclick=()=>{
 $('#log-export').onclick=()=>{
   const rows=[];
   for(let i=0;i<window.CALENDAR.weeks.length*7;i++){
-    const k=new Date(START.getTime()+i*86400000).toISOString().slice(0,10);
+    const k=fmtDate(new Date(START.getTime()+i*86400000));
     const v=JSON.parse(localStorage.getItem('log:'+k)||'{}');
     if(v && Object.keys(v).length) rows.push(k+'\t'+(v.neck??'')+'\t'+(v.coccyx??'')+'\t'+(v.sleep??'')+'\t'+(v.steps??'')+'\t'+(v.note??'').replace(/\n/g,' '));
   }
@@ -237,7 +295,7 @@ function renderFilters(){
   const cats=['全部',...new Set(window.EXERCISES.map(x=>x.category))];
   $('#filters').innerHTML=cats.map(c=>`<button class="${c===filter?'on':''}">${esc(c)}</button>`).join('');
 }
-renderFilters(); render(); loadLog();
+renderFilters(); renderLib(); render(); loadLog();
 </script>
 </body>
 </html>

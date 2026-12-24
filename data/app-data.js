@@ -780,8 +780,129 @@ window.EXERCISES = [
       "author": "走刀口1031",
       "duration": "1:12"
     }
+  },
+  {
+    "id": "hip-flexor-stretch",
+    "name": "跪姿髋屈肌拉伸",
+    "category": "活动度",
+    "target": "髂腰肌、股直肌（骨盆前倾相关）",
+    "sets": "2×30 秒/侧",
+    "cues": [
+      "半跪姿，后腿膝盖垫软垫",
+      "先轻收臀、骨盆后倾，再把身体重心前移",
+      "拉伸感在髋前侧/大腿前侧，不塌腰",
+      "不要为了加大幅度而拱腰"
+    ],
+    "mistakes": [
+      "塌腰前顶",
+      "骨盆跟随前倾",
+      "拉伸到疼痛"
+    ],
+    "bili": {
+      "bvid": "BV1st421E7ec",
+      "title": "髋屈肌紧张，自我拉伸方法",
+      "author": "北京天通苑康复",
+      "duration": "1:15"
+    },
+    "alt": {
+      "bvid": "BV1rWXkBHELj",
+      "title": "适合0基础｜髋屈肌拉伸放松（久坐必做）",
+      "author": "毛我我yoga",
+      "duration": "9:02"
+    }
+  },
+  {
+    "id": "hamstring-stretch",
+    "name": "仰卧腘绳肌拉伸",
+    "category": "活动度",
+    "target": "腘绳肌",
+    "sets": "2×30 秒/侧",
+    "cues": [
+      "仰卧，一条腿伸直贴地，另一条腿屈髋",
+      "双手抱住大腿后侧，小腿自然放松",
+      "膝可微屈，后侧有牵拉感即可",
+      "腰不要离地、不要憋气"
+    ],
+    "mistakes": [
+      "猛拉弹震",
+      "抬头耸肩",
+      "追求腿完全伸直"
+    ],
+    "bili": {
+      "bvid": "BV1fa411f7hn",
+      "title": "仰卧位屈膝牵伸腘绳肌",
+      "author": "桂中医运动防护队",
+      "duration": "1:05"
+    },
+    "alt": {
+      "bvid": "BV1eV4y1G7Pb",
+      "title": "仰卧位自我牵伸腘绳肌",
+      "author": "桂中医运动防护队",
+      "duration": "0:41"
+    }
+  },
+  {
+    "id": "lat-stretch",
+    "name": "背阔肌拉伸",
+    "category": "活动度",
+    "target": "背阔肌、胸椎侧屈活动度",
+    "sets": "2×30 秒/侧",
+    "cues": [
+      "一侧手扶墙或门框，手臂自然抬高",
+      "臀部后坐，身体轻轻向对侧侧屈",
+      "感受腋下到腰侧的拉伸，不痛",
+      "不要憋气、不要耸肩"
+    ],
+    "mistakes": [
+      "耸肩",
+      "腰部过度代偿",
+      "速度太快"
+    ],
+    "bili": {
+      "bvid": "BV1Ws4y1K7Z4",
+      "title": "背阔肌拉伸可恢复体态，缓解肩关节僵硬活动度不足",
+      "author": "张老师的康复课堂",
+      "duration": "1:26"
+    },
+    "alt": {
+      "bvid": "BV1BuSZYdEJk",
+      "title": "背阔肌主动、被动拉伸动作",
+      "author": "健身教练刘远",
+      "duration": "3:21"
+    }
+  },
+  {
+    "id": "occipital-release",
+    "name": "枕下肌群放松",
+    "category": "颈肩",
+    "target": "枕下肌群、后脑勺紧箍感",
+    "sets": "1–2 分钟，轻柔",
+    "cues": [
+      "仰卧或坐姿，后脑勺落在软垫上",
+      "用指腹或网球在枕骨下缘轻压，找到酸胀点",
+      "每个点 20–30 秒，保持均匀呼吸",
+      "只做轻柔按压，不求弹出响声"
+    ],
+    "mistakes": [
+      "用力顶压颈部",
+      "快速转颈或甩头",
+      "出现头晕、麻木还继续"
+    ],
+    "bili": {
+      "bvid": "BV1JY4y1b7qK",
+      "title": "颈椎康复训练 | 松解枕下肌 | 缓解偏头痛 | 6分钟跟练",
+      "author": "瑜伽TING",
+      "duration": "5:42"
+    },
+    "alt": {
+      "bvid": "BV162Uxz2ERk",
+      "title": "改善肩颈僵硬、后脑勺紧绷、头晕，松解枕下肌群",
+      "author": "程易老师",
+      "duration": "0:53"
+    }
   }
 ];
+
 window.CALENDAR = {
   "startDate": "2026-12-21",
   "weeks": [
@@ -800,7 +921,9 @@ window.CALENDAR = {
             "split-squat",
             "glute-bridge",
             "dead-bug",
-            "side-plank"
+            "side-plank",
+            "hip-flexor-stretch",
+            "hamstring-stretch"
           ],
           "note": "每个动作先看视频，2 组找感觉；不痛为准"
         },
@@ -813,7 +936,9 @@ window.CALENDAR = {
             "face-pull",
             "ytwl",
             "chin-tuck",
-            "band-external-rotation"
+            "band-external-rotation",
+            "doorway-stretch",
+            "lat-stretch"
           ],
           "note": "划船先收肩胛；颈部动作慢"
         },
@@ -825,7 +950,8 @@ window.CALENDAR = {
             "wall-slide",
             "hip-90-90",
             "cat-cow",
-            "chin-tuck"
+            "chin-tuck",
+            "doorway-stretch"
           ],
           "note": "快走/坡度走/椭圆机 30 分钟"
         },
@@ -838,7 +964,8 @@ window.CALENDAR = {
             "one-arm-row",
             "overhead-press",
             "farmer-carry",
-            "plank"
+            "plank",
+            "occipital-release"
           ],
           "note": "过头推举有夹痛就跳过"
         },
@@ -852,20 +979,28 @@ window.CALENDAR = {
             "lateral-raise",
             "ytwl",
             "serratus-wall-push",
-            "chin-tuck"
+            "chin-tuck",
+            "doorway-stretch",
+            "lat-stretch"
           ],
           "note": "侧平举轻重量，不耸肩"
         },
         {
           "d": 6,
           "type": "主动恢复",
-          "items": [],
+          "items": [
+            "diaphragmatic-breathing",
+            "hip-flexor-stretch"
+          ],
           "note": "步行 30–45 分钟 + 腹式呼吸 5 分钟"
         },
         {
           "d": 7,
           "type": "休息",
-          "items": [],
+          "items": [
+            "diaphragmatic-breathing",
+            "occipital-release"
+          ],
           "note": "保证睡眠；每 30–45 分钟起身"
         }
       ]
@@ -885,7 +1020,9 @@ window.CALENDAR = {
             "split-squat",
             "glute-bridge",
             "dead-bug",
-            "side-plank"
+            "side-plank",
+            "hip-flexor-stretch",
+            "hamstring-stretch"
           ],
           "note": "比上周略稳即可"
         },
@@ -898,7 +1035,9 @@ window.CALENDAR = {
             "face-pull",
             "ytwl",
             "chin-tuck",
-            "band-external-rotation"
+            "band-external-rotation",
+            "doorway-stretch",
+            "lat-stretch"
           ],
           "note": "每组都保持沉肩"
         },
@@ -910,7 +1049,8 @@ window.CALENDAR = {
             "wall-slide",
             "hip-90-90",
             "cat-cow",
-            "chin-tuck"
+            "chin-tuck",
+            "doorway-stretch"
           ],
           "note": "有氧 35 分钟"
         },
@@ -923,7 +1063,8 @@ window.CALENDAR = {
             "one-arm-row",
             "overhead-press",
             "farmer-carry",
-            "plank"
+            "plank",
+            "occipital-release"
           ],
           "note": "保持 RPE 6，不加重量"
         },
@@ -937,20 +1078,28 @@ window.CALENDAR = {
             "lateral-raise",
             "ytwl",
             "serratus-wall-push",
-            "chin-tuck"
+            "chin-tuck",
+            "doorway-stretch",
+            "lat-stretch"
           ],
           "note": "拍照记录侧面"
         },
         {
           "d": 6,
           "type": "主动恢复",
-          "items": [],
+          "items": [
+            "diaphragmatic-breathing",
+            "hip-flexor-stretch"
+          ],
           "note": "步行 40 分钟 + 腹式呼吸"
         },
         {
           "d": 7,
           "type": "休息",
-          "items": [],
+          "items": [
+            "diaphragmatic-breathing",
+            "occipital-release"
+          ],
           "note": "复盘疼痛和睡眠"
         }
       ]
@@ -970,7 +1119,9 @@ window.CALENDAR = {
             "split-squat",
             "glute-bridge",
             "dead-bug",
-            "side-plank"
+            "side-plank",
+            "hip-flexor-stretch",
+            "hamstring-stretch"
           ],
           "note": "主项加 1 组"
         },
@@ -983,7 +1134,9 @@ window.CALENDAR = {
             "face-pull",
             "ytwl",
             "chin-tuck",
-            "band-external-rotation"
+            "band-external-rotation",
+            "doorway-stretch",
+            "lat-stretch"
           ],
           "note": "每次拉前先沉肩"
         },
@@ -995,7 +1148,8 @@ window.CALENDAR = {
             "wall-slide",
             "hip-90-90",
             "cat-cow",
-            "chin-tuck"
+            "chin-tuck",
+            "doorway-stretch"
           ],
           "note": "有氧 35–40 分钟"
         },
@@ -1008,7 +1162,8 @@ window.CALENDAR = {
             "one-arm-row",
             "overhead-press",
             "farmer-carry",
-            "plank"
+            "plank",
+            "occipital-release"
           ],
           "note": "农夫行走加 5 秒"
         },
@@ -1022,20 +1177,28 @@ window.CALENDAR = {
             "lateral-raise",
             "ytwl",
             "serratus-wall-push",
-            "chin-tuck"
+            "chin-tuck",
+            "doorway-stretch",
+            "lat-stretch"
           ],
           "note": "侧平举不甩"
         },
         {
           "d": 6,
           "type": "主动恢复",
-          "items": [],
+          "items": [
+            "diaphragmatic-breathing",
+            "hip-flexor-stretch"
+          ],
           "note": "步行 40 分钟"
         },
         {
           "d": 7,
           "type": "休息",
-          "items": [],
+          "items": [
+            "diaphragmatic-breathing",
+            "occipital-release"
+          ],
           "note": "检查尾骨痛是否下降"
         }
       ]
@@ -1055,7 +1218,9 @@ window.CALENDAR = {
             "split-squat",
             "glute-bridge",
             "dead-bug",
-            "side-plank"
+            "side-plank",
+            "hip-flexor-stretch",
+            "hamstring-stretch"
           ],
           "note": "动作全程可控再加重"
         },
@@ -1068,7 +1233,9 @@ window.CALENDAR = {
             "face-pull",
             "ytwl",
             "chin-tuck",
-            "band-external-rotation"
+            "band-external-rotation",
+            "doorway-stretch",
+            "lat-stretch"
           ],
           "note": "肩胛后缩更清晰"
         },
@@ -1080,7 +1247,8 @@ window.CALENDAR = {
             "wall-slide",
             "hip-90-90",
             "cat-cow",
-            "chin-tuck"
+            "chin-tuck",
+            "doorway-stretch"
           ],
           "note": "有氧 40 分钟"
         },
@@ -1093,7 +1261,8 @@ window.CALENDAR = {
             "one-arm-row",
             "overhead-press",
             "farmer-carry",
-            "plank"
+            "plank",
+            "occipital-release"
           ],
           "note": "记录重量和次数"
         },
@@ -1107,20 +1276,28 @@ window.CALENDAR = {
             "lateral-raise",
             "ytwl",
             "serratus-wall-push",
-            "chin-tuck"
+            "chin-tuck",
+            "doorway-stretch",
+            "lat-stretch"
           ],
           "note": "复评照片"
         },
         {
           "d": 6,
           "type": "主动恢复",
-          "items": [],
+          "items": [
+            "diaphragmatic-breathing",
+            "hip-flexor-stretch"
+          ],
           "note": "步行 40 分钟"
         },
         {
           "d": 7,
           "type": "休息",
-          "items": [],
+          "items": [
+            "diaphragmatic-breathing",
+            "occipital-release"
+          ],
           "note": "填写 4 周复评"
         }
       ]
@@ -1140,7 +1317,9 @@ window.CALENDAR = {
             "split-squat",
             "glute-bridge",
             "dead-bug",
-            "side-plank"
+            "side-plank",
+            "hip-flexor-stretch",
+            "hamstring-stretch"
           ],
           "note": "主项 4 组"
         },
@@ -1153,7 +1332,9 @@ window.CALENDAR = {
             "face-pull",
             "ytwl",
             "chin-tuck",
-            "band-external-rotation"
+            "band-external-rotation",
+            "doorway-stretch",
+            "lat-stretch"
           ],
           "note": "划船重一点但姿势不变"
         },
@@ -1165,7 +1346,8 @@ window.CALENDAR = {
             "wall-slide",
             "hip-90-90",
             "cat-cow",
-            "chin-tuck"
+            "chin-tuck",
+            "doorway-stretch"
           ],
           "note": "有氧 40–45 分钟"
         },
@@ -1178,7 +1360,8 @@ window.CALENDAR = {
             "one-arm-row",
             "overhead-press",
             "farmer-carry",
-            "plank"
+            "plank",
+            "occipital-release"
           ],
           "note": "记录 RPE"
         },
@@ -1192,20 +1375,28 @@ window.CALENDAR = {
             "lateral-raise",
             "ytwl",
             "serratus-wall-push",
-            "chin-tuck"
+            "chin-tuck",
+            "doorway-stretch",
+            "lat-stretch"
           ],
           "note": "肩部外观开始观察"
         },
         {
           "d": 6,
           "type": "主动恢复",
-          "items": [],
+          "items": [
+            "diaphragmatic-breathing",
+            "hip-flexor-stretch"
+          ],
           "note": "步行 45 分钟"
         },
         {
           "d": 7,
           "type": "休息",
-          "items": [],
+          "items": [
+            "diaphragmatic-breathing",
+            "occipital-release"
+          ],
           "note": "睡眠优先"
         }
       ]
@@ -1225,7 +1416,9 @@ window.CALENDAR = {
             "split-squat",
             "glute-bridge",
             "dead-bug",
-            "side-plank"
+            "side-plank",
+            "hip-flexor-stretch",
+            "hamstring-stretch"
           ],
           "note": "组间休息 90 秒"
         },
@@ -1238,7 +1431,9 @@ window.CALENDAR = {
             "face-pull",
             "ytwl",
             "chin-tuck",
-            "band-external-rotation"
+            "band-external-rotation",
+            "doorway-stretch",
+            "lat-stretch"
           ],
           "note": "注意肩胛下沉"
         },
@@ -1250,7 +1445,8 @@ window.CALENDAR = {
             "wall-slide",
             "hip-90-90",
             "cat-cow",
-            "chin-tuck"
+            "chin-tuck",
+            "doorway-stretch"
           ],
           "note": "有氧 45 分钟"
         },
@@ -1263,7 +1459,8 @@ window.CALENDAR = {
             "one-arm-row",
             "overhead-press",
             "farmer-carry",
-            "plank"
+            "plank",
+            "occipital-release"
           ],
           "note": "核心动作不塌腰"
         },
@@ -1277,20 +1474,28 @@ window.CALENDAR = {
             "lateral-raise",
             "ytwl",
             "serratus-wall-push",
-            "chin-tuck"
+            "chin-tuck",
+            "doorway-stretch",
+            "lat-stretch"
           ],
           "note": "俯卧撑可加上斜"
         },
         {
           "d": 6,
           "type": "主动恢复",
-          "items": [],
+          "items": [
+            "diaphragmatic-breathing",
+            "hip-flexor-stretch"
+          ],
           "note": "步行或拉伸"
         },
         {
           "d": 7,
           "type": "休息",
-          "items": [],
+          "items": [
+            "diaphragmatic-breathing",
+            "occipital-release"
+          ],
           "note": "观察关节反应"
         }
       ]
@@ -1310,7 +1515,9 @@ window.CALENDAR = {
             "split-squat",
             "glute-bridge",
             "dead-bug",
-            "side-plank"
+            "side-plank",
+            "hip-flexor-stretch",
+            "hamstring-stretch"
           ],
           "note": "如果疲劳高，减一组"
         },
@@ -1323,7 +1530,9 @@ window.CALENDAR = {
             "face-pull",
             "ytwl",
             "chin-tuck",
-            "band-external-rotation"
+            "band-external-rotation",
+            "doorway-stretch",
+            "lat-stretch"
           ],
           "note": "保持动作质量"
         },
@@ -1335,7 +1544,8 @@ window.CALENDAR = {
             "wall-slide",
             "hip-90-90",
             "cat-cow",
-            "chin-tuck"
+            "chin-tuck",
+            "doorway-stretch"
           ],
           "note": "有氧 45 分钟"
         },
@@ -1348,7 +1558,8 @@ window.CALENDAR = {
             "one-arm-row",
             "overhead-press",
             "farmer-carry",
-            "plank"
+            "plank",
+            "occipital-release"
           ],
           "note": "记录最好成绩"
         },
@@ -1362,20 +1573,28 @@ window.CALENDAR = {
             "lateral-raise",
             "ytwl",
             "serratus-wall-push",
-            "chin-tuck"
+            "chin-tuck",
+            "doorway-stretch",
+            "lat-stretch"
           ],
           "note": "拍一次视频"
         },
         {
           "d": 6,
           "type": "主动恢复",
-          "items": [],
+          "items": [
+            "diaphragmatic-breathing",
+            "hip-flexor-stretch"
+          ],
           "note": "轻松步行"
         },
         {
           "d": 7,
           "type": "休息",
-          "items": [],
+          "items": [
+            "diaphragmatic-breathing",
+            "occipital-release"
+          ],
           "note": "准备第 8 周复评"
         }
       ]
@@ -1395,7 +1614,9 @@ window.CALENDAR = {
             "split-squat",
             "glute-bridge",
             "dead-bug",
-            "side-plank"
+            "side-plank",
+            "hip-flexor-stretch",
+            "hamstring-stretch"
           ],
           "note": "保持，不冲重量"
         },
@@ -1408,7 +1629,9 @@ window.CALENDAR = {
             "face-pull",
             "ytwl",
             "chin-tuck",
-            "band-external-rotation"
+            "band-external-rotation",
+            "doorway-stretch",
+            "lat-stretch"
           ],
           "note": "对比第 1 周视频"
         },
@@ -1420,7 +1643,8 @@ window.CALENDAR = {
             "wall-slide",
             "hip-90-90",
             "cat-cow",
-            "chin-tuck"
+            "chin-tuck",
+            "doorway-stretch"
           ],
           "note": "有氧 40 分钟"
         },
@@ -1433,7 +1657,8 @@ window.CALENDAR = {
             "one-arm-row",
             "overhead-press",
             "farmer-carry",
-            "plank"
+            "plank",
+            "occipital-release"
           ],
           "note": "轻量，保留状态"
         },
@@ -1447,20 +1672,28 @@ window.CALENDAR = {
             "lateral-raise",
             "ytwl",
             "serratus-wall-push",
-            "chin-tuck"
+            "chin-tuck",
+            "doorway-stretch",
+            "lat-stretch"
           ],
           "note": "拍复评照片"
         },
         {
           "d": 6,
           "type": "主动恢复",
-          "items": [],
+          "items": [
+            "diaphragmatic-breathing",
+            "hip-flexor-stretch"
+          ],
           "note": "步行 + 腹式呼吸"
         },
         {
           "d": 7,
           "type": "休息",
-          "items": [],
+          "items": [
+            "diaphragmatic-breathing",
+            "occipital-release"
+          ],
           "note": "填写复评表，调整下一周期"
         }
       ]
