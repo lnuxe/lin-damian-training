@@ -9,7 +9,17 @@
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(rgba(9,13,10,.82),rgba(9,13,10,.88)),url('assets/bg.jpg') center/cover fixed,var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.5}
 .wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.avatars{display:flex;flex:none}
+.avatars img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid rgba(126,224,163,.55);box-shadow:0 4px 14px rgba(0,0,0,.35);display:block}
+.avatars img+img{margin-left:-10px}
+.thumb{flex:none;width:66px;height:42px;padding:0;border:1px solid var(--line);border-radius:8px;background:#0b100c center/cover no-repeat;cursor:pointer;position:relative;overflow:hidden}
+.thumb span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;background:rgba(0,0,0,.28);text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.thumb:hover{border-color:var(--accent)}
+.thumb:hover span{background:rgba(0,0,0,.12)}
+.ex .name{display:flex;align-items:center;gap:10px}
+.ex .txt{min-width:0}
 h1{font-size:22px;margin:0}
 .weeknav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
 .weeknav .wk{font-size:13px;color:var(--muted);min-width:64px}
@@ -24,7 +34,6 @@ h1{font-size:22px;margin:0}
 .ex{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .ex:last-child{border-bottom:0}
 .ex input{width:18px;height:18px;accent-color:var(--accent);flex:none}
-.ex .name{flex:1;min-width:0}
 .ex .name b{font-size:14px;display:block}
 .ex .name small{color:var(--muted);font-size:12px}
 .ex.done .name{opacity:.5;text-decoration:line-through}
@@ -42,7 +51,8 @@ details .body{padding:0 14px 14px;color:var(--muted);font-size:13px}
 .mini button.on{background:var(--accent);color:#0b1a10;border-color:transparent;font-weight:700}
 .exlib{border-bottom:1px solid var(--line);padding:9px 0}
 .exlib:last-child{border-bottom:0}
-.exlib .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.exlib .top{display:flex;align-items:center;gap:8px}
+.exlib .top b{flex:1;min-width:0}
 .exlib b{font-size:13px}
 .exlib .sets{color:var(--muted);font-size:12px}
 .exlib details{margin:4px 0 0;border:0;background:none}
@@ -77,7 +87,16 @@ table.diet td{color:var(--muted)}
 </head>
 <body>
 <div class="wrap">
-  <header><h1>体态训练台</h1><span class="tag" id="phase"></span></header>
+  <header>
+    <div class="brand">
+      <div class="avatars" aria-hidden="true">
+        <img src="assets/avatars/avatar-boy.jpg" alt="头像一">
+        <img src="assets/avatars/avatar-girl.jpg" alt="头像二">
+      </div>
+      <h1>体态训练台</h1>
+    </div>
+    <span class="tag" id="phase"></span>
+  </header>
   <div class="weeknav">
     <button class="arrow" id="prevwk">‹</button>
     <span class="wk" id="weeklabel"></span>
@@ -212,7 +231,10 @@ function render(){
     const done=localStorage.getItem('done:'+ex.id)||false;
     return `<div class="ex ${done?'done':''}">
       <input type="checkbox" data-id="${ex.id}" ${done?'checked':''}>
-      <div class="name"><b>${esc(ex.name)}</b><small>${esc(ex.sets)}</small></div>
+      <div class="name">
+        <button class="thumb" data-play="${esc(ex.id)}" style="background-image:url('assets/covers/${esc(ex.id)}.jpg')" aria-label="播放 ${esc(ex.name)}"><span>▶</span></button>
+        <div class="txt"><b>${esc(ex.name)}</b><small>${esc(ex.sets)}</small></div>
+      </div>
       <button class="vbtn" data-play="${esc(ex.id)}">▶ 视频</button>
     </div>`;
   }).join(''):'<p style="color:var(--muted)">今天休息：散步、睡觉、放松。</p>';
@@ -229,6 +251,7 @@ function renderCal(){
 function renderLib(){
   const list=window.EXERCISES.filter(x=>filter==='全部'||x.category===filter);
   $('#lib').innerHTML=list.map(ex=>`<div class="exlib"><div class="top">
+    <button class="thumb" data-play="${esc(ex.id)}" style="background-image:url('assets/covers/${esc(ex.id)}.jpg')" aria-label="播放 ${esc(ex.name)}"><span>▶</span></button>
     <b>${esc(ex.name)}</b><span class="sets">${esc(ex.sets)}</span>
     <button class="vbtn" data-play="${esc(ex.id)}">▶</button></div>
     <details><summary>要点 / 错误</summary><div class="body">

@@ -27,7 +27,8 @@
    "title": "深层颈屈肌训练",
    "author": "TBT武汉肌肉松解馆",
    "duration": "2:20"
-  }
+  },
+  "cover": "assets/covers/chin-tuck.jpg"
  },
  {
   "id": "wall-slide",
@@ -57,7 +58,8 @@
    "title": "【纠正体态】3步教你快速告别圆肩驼背!",
    "author": "帅soserious",
    "duration": "10:15"
-  }
+  },
+  "cover": "assets/covers/wall-slide.jpg"
  },
  {
   "id": "ytwl",
@@ -87,7 +89,8 @@
    "title": "告别圆肩驼背必练的 YTWL 矫正训练",
    "author": "欧阳春晓Aurora",
    "duration": "7:26"
-  }
+  },
+  "cover": "assets/covers/ytwl.jpg"
  },
  {
   "id": "doorway-stretch",
@@ -117,7 +120,8 @@
    "title": "门框胸肌拉伸",
    "author": "佛山脊柱健康专家",
    "duration": "0:27"
-  }
+  },
+  "cover": "assets/covers/doorway-stretch.jpg"
  },
  {
   "id": "foam-roller-thoracic",
@@ -147,7 +151,8 @@
    "title": "9分钟跟练版泡沫轴放松肩背，缓解后背僵硬，改善不良体态圆肩驼背头前引",
    "author": "黄君之",
    "duration": "9:44"
-  }
+  },
+  "cover": "assets/covers/foam-roller-thoracic.jpg"
  },
  {
   "id": "face-pull",
@@ -177,7 +182,8 @@
    "title": "肩膀训练指南｜打造3D肩膀｜绳索面拉 (保姆级教程)",
    "author": "ALEX健身频道",
    "duration": "8:32"
-  }
+  },
+  "cover": "assets/covers/face-pull.jpg"
  },
  {
   "id": "goblet-squat",
@@ -207,7 +213,8 @@
    "title": "一个视频教会你高脚杯深蹲",
    "author": "FitMen六六",
    "duration": "1:15"
-  }
+  },
+  "cover": "assets/covers/goblet-squat.jpg"
  },
  {
   "id": "rdl",
@@ -237,7 +244,8 @@
    "title": "罗马尼亚硬拉动作，希望对大家有所帮助！！",
    "author": "谭成义",
    "duration": "10:59"
-  }
+  },
+  "cover": "assets/covers/rdl.jpg"
  },
  {
   "id": "split-squat",
@@ -267,7 +275,8 @@
    "title": "如何正确的做保加利亚分腿蹲",
    "author": "27World",
    "duration": "2:06"
-  }
+  },
+  "cover": "assets/covers/split-squat.jpg"
  },
  {
   "id": "glute-bridge",
@@ -297,7 +306,8 @@
    "title": "国家队员这样做臀桥！腰膝不适必练",
    "author": "孔博士工作室",
    "duration": "5:24"
-  }
+  },
+  "cover": "assets/covers/glute-bridge.jpg"
  },
  {
   "id": "dead-bug",
@@ -328,7 +338,8 @@
    "title": "一个标准的死虫式动作",
    "author": "哆戛酱-不是阿里嘎多",
    "duration": "1:23"
-  }
+  },
+  "cover": "assets/covers/dead-bug.jpg"
  },
  {
   "id": "side-plank",
@@ -358,7 +369,8 @@
    "title": "如何进步侧面平板支撑",
    "author": "黄博士爱健康",
    "duration": "1:35"
-  }
+  },
+  "cover": "assets/covers/side-plank.jpg"
  },
  {
   "id": "cat-cow",
@@ -388,7 +400,8 @@
    "title": "猫牛式5分钟，让你清爽一整天！",
    "author": "洗衣机推荐2026-",
    "duration": "2:42"
-  }
+  },
+  "cover": "assets/covers/cat-cow.jpg"
  },
  {
   "id": "hip-90-90",
@@ -418,7 +431,8 @@
    "title": "90/90髋关节拉伸做不好？原因竟然是它！",
    "author": "举铁的马里奥",
    "duration": "2:53"
-  }
+  },
+  "cover": "assets/covers/hip-90-90.jpg"
  },
  {
   "id": "band-external-rotation",
@@ -448,7 +462,8 @@
    "title": "热身动作推荐，弹力带肩外旋",
    "author": "济南哇偶健身",
    "duration": "2:09"
-  }
+  },
+  "cover": "assets/covers/band-external-rotation.jpg"
  },
  {
   "id": "lat-pulldown",
@@ -478,7 +493,8 @@
    "title": "高位下拉动作讲解",
    "author": "谭成义",
    "duration": "17:02"
-  }
+  },
+  "cover": "assets/covers/lat-pulldown.jpg"
  },
  {
   "id": "chest-supported-row",
@@ -508,7 +524,8 @@
    "title": "胸部支撑哑铃划船",
    "author": "JTK健身知识库",
    "duration": "0:23"
-  }
+  },
+  "cover": "assets/covers/chest-supported-row.jpg"
  },
  {
   "id": "dumbbell-bench-press",
@@ -538,7 +555,8 @@
    "title": "家庭版哑铃卧推全指南",
    "author": "Muscle-Madness",
    "duration": "5:10"
-  }
+  },
+  "cover": "assets/covers/dumbbell-bench-press.jpg"
  },
  {
   "id": "pushup",
@@ -568,7 +586,8 @@
    "title": "超详细俯卧撑教学",
    "author": "MuscleUp街头健身",
    "duration": "5:48"
-  }
+  },
+  "cover": "assets/covers/pushup.jpg"
  },
  {
   "id": "lateral-raise",
@@ -598,7 +617,8 @@
    "title": "哑铃动作指南｜肩膀侧平举(家庭训练/新手指南)",
    "author": "ALEX健身频道",
    "duration": "13:07"
-  }
+  },
+  "cover": "assets/covers/lateral-raise.jpg"
  },
  {
   "id": "serratus-wall-push",
@@ -628,7 +648,8 @@
    "title": "【超详细重制版】鲨鱼线·前锯肌 专项训练极致教学",
    "author": "MuscleUp街头健身",
    "duration": "6:33"
-  }
+  },
+  "cover": "assets/covers/serratus-wall-push.jpg"
  },
  {
   "id": "overhead-press",
@@ -658,7 +679,8 @@
    "title": "站姿过头推举的正确做法【中文版】",
    "author": "杰里米JeremyEthier",
    "duration": "4:47"
-  }
+  },
+  "cover": "assets/covers/overhead-press.jpg"
  },
  {
   "id": "farmer-carry",
@@ -688,7 +710,8 @@
    "title": "非常好的核心训练动作，农夫行走",
    "author": "大业健身",
    "duration": "3:26"
-  }
+  },
+  "cover": "assets/covers/farmer-carry.jpg"
  },
  {
   "id": "plank",
@@ -719,7 +742,8 @@
    "title": "你真的做对平板支撑了吗？保姆级教学",
    "author": "Gandy__",
    "duration": "4:32"
-  }
+  },
+  "cover": "assets/covers/plank.jpg"
  },
  {
   "id": "one-arm-row",
@@ -749,7 +773,8 @@
    "title": "单臂哑铃划船——正确做法（全程无废话）",
    "author": "Gandy__",
    "duration": "4:03"
-  }
+  },
+  "cover": "assets/covers/one-arm-row.jpg"
  },
  {
   "id": "diaphragmatic-breathing",
@@ -779,7 +804,8 @@
    "title": "腹式呼吸8组，可以改善心肺功能，放松助眠",
    "author": "走刀口1031",
    "duration": "1:12"
-  }
+  },
+  "cover": "assets/covers/diaphragmatic-breathing.jpg"
  },
  {
   "id": "hip-flexor-stretch",
@@ -809,7 +835,8 @@
    "title": "适合0基础｜髋屈肌拉伸放松（久坐必做）",
    "author": "毛我我yoga",
    "duration": "9:02"
-  }
+  },
+  "cover": "assets/covers/hip-flexor-stretch.jpg"
  },
  {
   "id": "hamstring-stretch",
@@ -839,7 +866,8 @@
    "title": "仰卧位自我牵伸腘绳肌",
    "author": "桂中医运动防护队",
    "duration": "0:41"
-  }
+  },
+  "cover": "assets/covers/hamstring-stretch.jpg"
  },
  {
   "id": "lat-stretch",
@@ -869,7 +897,8 @@
    "title": "背阔肌主动、被动拉伸动作",
    "author": "健身教练刘远",
    "duration": "3:21"
-  }
+  },
+  "cover": "assets/covers/lat-stretch.jpg"
  },
  {
   "id": "occipital-release",
@@ -899,6 +928,7 @@
    "title": "改善肩颈僵硬、后脑勺紧绷、头晕，松解枕下肌群",
    "author": "程易老师",
    "duration": "0:53"
-  }
+  },
+  "cover": "assets/covers/occipital-release.jpg"
  }
 ]
