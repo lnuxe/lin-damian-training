@@ -61,6 +61,13 @@ details .body{padding:0 14px 14px;color:var(--muted);font-size:13px}
 ul{margin:6px 0;padding-left:18px}
 li{margin:3px 0}
 .foot{color:var(--muted);font-size:12px;margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+.quote{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(180deg,rgba(22,28,24,.72),rgba(14,18,15,.8));border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:11px 13px;margin-top:12px;backdrop-filter:blur(6px)}
+.quote .qmark{color:var(--accent);font-size:18px;line-height:1;margin-top:1px}
+.quote .qtext{min-width:0}
+.quote .qtext p{margin:0;font-size:13.5px;color:var(--text);line-height:1.6}
+.quote .qmeta{margin-top:5px;font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quote .qmeta button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:2px 8px;font-size:11px;cursor:pointer;font-family:inherit}
+.quote .qmeta button:hover{border-color:var(--accent);color:var(--accent)}
 .warn{background:#2a1b19;border:1px solid #5a3d3a;border-radius:10px;padding:10px 12px;font-size:13px;color:#ffd1cc;margin-top:12px}
 .logrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .logrow label{font-size:12px;color:var(--muted);display:block;margin-bottom:2px}
@@ -102,6 +109,17 @@ table.diet td{color:var(--muted)}
     <span class="wk" id="weeklabel"></span>
     <button class="arrow" id="nextwk">›</button>
     <div class="days" id="days"></div>
+  </div>
+
+  <div class="quote" id="quote">
+    <div class="qmark">“</div>
+    <div class="qtext">
+      <p id="quote-text"></p>
+      <div class="qmeta">
+        <span id="quote-src"></span>
+        <button id="quote-refresh" type="button">换一句</button>
+      </div>
+    </div>
   </div>
 
   <div class="card">
@@ -205,6 +223,72 @@ table.diet td{color:var(--muted)}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DAYS=['周一','周二','周三','周四','周五','周六','周日'];
+// 每日激励语录：按日期取模，保证同一天固定、每天不同
+const QUOTES=[
+  '今天不求完美，只求比昨天挺直一点点。',
+  '你不是在练肌肉，你是在把身体从椅子里救出来。',
+  '先把脖子收回来，再去收别人的消息。',
+  '圆肩不是一天塌的，也不会一天挺起来，但今天可以挺一次。',
+  '训练不是惩罚身体，是把欠它的活动还给它。',
+  '先做对，再做多，最后才做重。',
+  '疼是信号，不是勋章；停下不是偷懒。',
+  '你今天坐下来之前，先站起来走两分钟。',
+  '别人刷到的是视频，你练到的是身体。',
+  '身体不会说谎，你练过的地方它都记得。',
+  '目标不是瘦下来，是站得更稳、走得更远。',
+  '别跟昨天的自己比狠，跟昨天的自己比稳。',
+  '一次收下巴，就是给颈椎松一次绑。',
+  '睡眠是最便宜的恢复，别用熬夜去换明天。',
+  '动作质量比重量更值钱，别急着加片。',
+  '肩膀沉下去，呼吸才能深下去。',
+  '你今天练的 40 分钟，是给 10 年后的自己存钱。',
+  '状态差就练 30 分钟，也比停在计划里强。',
+  '腰不塌，气不憋，宁慢一点也别变形。',
+  '把手机举高一点，把下巴收回来一点。',
+  '你不是在“矫正”，你是在重新教身体怎么站。',
+  '每组之间多歇一会儿，不丢人，动作变样才丢人。',
+  '体态是习惯的结果，不是几天的努力。',
+  '今天完成一次训练，就是给这周添一块砖。',
+  '别等有心情才练，练完心情就来了。',
+  '肩膀宽度是练出来的，站姿挺拔是养出来的。',
+  '把“我不行”做成“我再试一组”。',
+  '腹肌不长在夜宵上，也不长在计算器上，长在每一次吃对里。',
+  '练完再忙，先给自己 5 分钟拉伸。',
+  '每一次起身，都是在替未来省一次疼痛。',
+  '核心不是憋出来的，是稳出来的。',
+  '低头刷手机的时候，记得你还有个脖子。',
+  '别把减脂当自虐，它是把选择权拿回来。',
+  '训练日不欠账，休息日不愧疚。',
+  '姿势对了，力量才进得去。',
+  '你现在多做的 1 个，是别人看不到的分水岭。',
+  '先把今天的清单勾完，再谈理想身材。',
+  '慢一点没关系，方向对了就行。',
+  '别让椅子决定你的形状。',
+  '你今天挺直的每一次，身体都会慢慢记成默认值。',
+  '累的时候把重量降一点，别把决心降没。',
+  '练腿不是为了好看，是为了下半生走得稳。',
+  '挺胸不是端着，是肩胛待在该待的地方。',
+  '习惯是练出来的，不是想出来的。',
+  '今天先完成，明天再完美。',
+  '你不需要更多计划，你需要今天这一组。',
+  '把“等会儿”换成“现在先做两个”。',
+  '身体是你住一辈子的房子，记得定期维修。',
+  '别人看不见你练了什么，但会看见你怎么站。',
+  '拉伸的 5 分钟，是给明天的自己留路。',
+  '别拿疼痛感动自己，拿进步说服自己。',
+  '每天进步 1%，8 周后就是另一个你。',
+  '你不是懒，你只是被椅子多留了一会儿。',
+  '深蹲下去的是重量，站起来的是状态。',
+  '今晚早点睡，明天的训练会轻松一半。',
+  '今天的训练不需要惊天动地，只需要开始。',
+  '动作慢一点，控制多一点，效果久一点。',
+  '你正在把“驼背”练成“挺拔”的条件反射。',
+  '别怕重量轻，怕的是动作假。',
+  '呼吸稳住，你的动作就稳住了。',
+  '每周 5 练是满分，做完 1 练也是分数。',
+  '把注意力放在今天能控制的事上：这一组、这一餐、这一觉。',
+  '今天也替未来的自己，挺直一次。'
+];
 const bili=bv=>`https://www.bilibili.com/video/${bv}`;
 const embedUrl=bv=>`https://player.bilibili.com/player.html?bvid=${bv}&autoplay=0&danmaku=0&high_quality=1`;
 function playerHTML(bv,label=''){return `<div class="player"><iframe src="${embedUrl(bv)}" scrolling="no" frameborder="no" allowfullscreen="true" title="${label}"></iframe></div>`;}
@@ -314,11 +398,21 @@ $('#log-export').onclick=()=>{
   const blob=new Blob(['日期\t颈肩疲劳\t久坐不适\t睡眠h\t步数\t备注\n'+rows.join('\n')],{type:'text/tab-separated-values;charset=utf-8'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='训练日志.tsv';a.click();
 };
+let quoteOffset=0;
+function showQuote(refresh){
+  const n=new Date();
+  const dayNum=Math.floor((n-new Date(n.getFullYear(),0,0))/(86400000));
+  if(refresh) quoteOffset=(quoteOffset+1)%QUOTES.length;
+  const i=((dayNum+quoteOffset)%QUOTES.length+QUOTES.length)%QUOTES.length;
+  $('#quote-text').textContent=QUOTES[i];
+  $('#quote-src').textContent=`${n.getMonth()+1} 月 ${n.getDate()} 日 · 今日语录 ${String(i+1).padStart(2,'0')}/${QUOTES.length}`;
+}
 function renderFilters(){
   const cats=['全部',...new Set(window.EXERCISES.map(x=>x.category))];
   $('#filters').innerHTML=cats.map(c=>`<button class="${c===filter?'on':''}">${esc(c)}</button>`).join('');
 }
-renderFilters(); renderLib(); render(); loadLog();
+renderFilters(); renderLib(); render(); loadLog(); showQuote(false);
+$('#quote-refresh').onclick=()=>showQuote(true);
 </script>
 </body>
 </html>
